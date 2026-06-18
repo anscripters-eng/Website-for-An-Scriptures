@@ -161,6 +161,19 @@
       font-family: var(--ff-display); font-size: 1.4rem; color: var(--navy); margin-bottom: 0.75rem;
     }
     .hero-card p { font-size: 0.9rem; color: var(--mid); line-height: 1.6; }
+    .hero-card-dots {
+      display: flex; gap: 0.5rem; margin-top: 1.5rem;
+    }
+    .hero-card-dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .floating-badge {
+      position: absolute; top: -16px; right: -16px;
+      background: var(--teal); color: white;
+      font-family: var(--ff-ui); font-size: 0.75rem; font-weight: 700;
+      padding: 0.5rem 1rem; border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(26,172,176,0.4);
+    }
 
     /* ─── SECTION SHARED ─── */
     section { padding: 5rem 5%; }
@@ -284,7 +297,6 @@
     }
     .social-btn:hover { background: var(--teal); border-color: var(--teal); color: white; }
     .contact-form { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
-    .form-group { margin-bottom: 1.25rem; }
     
     /* ─── FOOTER ─── */
     footer {
@@ -302,10 +314,6 @@
     .footer-links a:hover { color: var(--teal); }
     .footer-copy { width: 100%; text-align: center; font-size: 0.8rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
 
-    /* ─── SCROLL REVEAL ─── */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-
     /* ─── RESPONSIVE ─── */
     @media (max-width: 900px) {
       .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -317,12 +325,8 @@
       .nav-links { display: none; }
       .hamburger { display: flex; }
       .solutions-grid, .rise-timeline { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
       .hero-stats { flex-wrap: wrap; gap: 1rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; }
-      * { transition: none !important; }
     }
   </style>
 </head>
@@ -357,7 +361,7 @@
   <div class="hero-bg-shape"></div>
   <div class="hero-bg-shape2"></div>
   <div class="hero-inner">
-    <div class="hero-content reveal">
+    <div class="hero-content">
       <div class="hero-eyebrow">✦ Creative Strategy · Content Production · Brand Growth</div>
       <h1 class="hero-h1">
         Your Dedicated <em>Growth</em><br>
@@ -385,7 +389,7 @@
         </div>
       </div>
     </div>
-    <div class="hero-visual reveal">
+    <div class="hero-visual">
       <div class="hero-card">
         <div class="floating-badge">✦ Strategic Focus</div>
         <div class="hero-card-tag">More Than Content</div>
@@ -405,7 +409,7 @@
 <section id="about">
   <div class="section-inner">
     <div class="about-grid">
-      <div class="about-visual reveal">
+      <div class="about-visual">
         <div class="about-main-card">
           <div class="about-pill">✦ Who We Are</div>
           <h3>We Are AN Scripters</h3>
@@ -428,7 +432,7 @@
           </div>
         </div>
       </div>
-      <div class="reveal">
+      <div>
         <div class="section-eyebrow">Our Core Approach</div>
         <h2 class="section-title">Before Execution, We <em>Analyze</em></h2>
         <p class="section-sub">We believe that great content must be backed by a strong foundation of research and strategy.</p>
@@ -463,12 +467,12 @@
 <!-- ═══ SOLUTIONS / SERVICES ═══ -->
 <section id="solutions">
   <div class="section-inner">
-    <div class="reveal">
+    <div>
       <div class="section-eyebrow" style="color:rgba(255,255,255,0.5)">Services We Provide</div>
       <h2 class="section-title">Everything You Need to <em>Scale</em></h2>
       <p class="section-sub">Comprehensive solutions that merge aesthetic design with hardcore performance marketing.</p>
     </div>
-    <div class="solutions-grid reveal">
+    <div class="solutions-grid">
       <div class="solution-card">
         <div class="sol-icon" style="background:rgba(26,172,176,0.2);">📢</div>
         <h3>1. Advertising (Ad Science Based)</h3>
@@ -506,12 +510,12 @@
 <!-- ═══ PROCESS ═══ -->
 <section id="rise">
   <div class="section-inner">
-    <div class="reveal">
+    <div>
       <div class="section-eyebrow">Our Process</div>
       <h2 class="section-title">How We Build <em>Success</em></h2>
       <p class="section-sub">A calculated, repeatable process for delivering measurable brand growth.</p>
     </div>
-    <div class="rise-timeline reveal">
+    <div class="rise-timeline">
       <div class="rise-item" style="border-color:var(--teal)">
         <div class="rise-num" style="color:var(--teal)">1</div>
         <h4>Understand</h4>
@@ -539,12 +543,12 @@
 <!-- ═══ CONTACT ═══ -->
 <section id="contact">
   <div class="section-inner">
-    <div class="reveal">
+    <div>
       <div class="section-eyebrow">Contact Us</div>
       <h2 class="section-title">Let's Explore How We Can <em>Help Scale Your Brand</em></h2>
     </div>
     <div class="contact-grid">
-      <div class="contact-info reveal">
+      <div class="contact-info">
         <h3>Get In Touch</h3>
         <p>We would love to understand your current goals and explore how we can help scale your brand. Send us a message and we'll respond within 24 hours.</p>
         <div class="contact-detail">
@@ -570,7 +574,7 @@
           </a>
         </div>
       </div>
-      <div class="contact-form reveal" id="contactForm">
+      <div class="contact-form" id="contactForm">
         <iframe 
           src="https://forms.gle/WeZoytArj7c1EFSLA" 
           width="100%" 
@@ -613,12 +617,6 @@
   // ── MOBILE MENU ──
   function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
   function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
-
-  // ── SCROLL REVEAL ──
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
