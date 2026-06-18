@@ -589,12 +589,16 @@
         </div>
       </div>
       <div class="contact-form reveal" id="contactForm">
-        <div id="formContent">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="fname">First Name</label>
-              <input type="text" id="fname" placeholder="Your first name" />
-            </div>
+        <iframe 
+          src="https://forms.gle/WeZoytArj7c1EFSLA" 
+          width="100%" 
+          height="800" 
+          frameborder="0" 
+          marginheight="0" 
+          marginwidth="0">
+          Loading…
+        </iframe>
+      </div>
             <div class="form-group">
               <label for="lname">Last Name</label>
               <input type="text" id="lname" placeholder="Your last name" />
@@ -664,15 +668,6 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  // ── CONTACT FORM ──
-  function submitForm() {
-    const email = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
-    if (!email || !message) { alert('Please fill in your email and message.'); return; }
-    document.getElementById('formContent').style.display = 'none';
-    document.getElementById('formSuccess').style.display = 'block';
-  }
 </script>
 </body>
 </html>
